@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090a">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Ecomcetera | Specialist online stores</title>
+<meta name="description" content="One group. A growing family of specialist stores.">
+<link rel="icon" href="assets/symbol.png"><link rel="stylesheet" href="design.css">
+</head><body class="selected" data-variant="1">
+<a href="#content" class="skip">Skip to content</a><header></header>
+<span id="speak" role="status"></span><main id="content" tabindex="-1"></main><footer></footer>
+<aside id="consent" hidden aria-label="Cookie preferences"><div>Allow analytics cookies? <a href="#cookies">Cookie Policy</a></div><button data-choice="no">Reject</button><button data-choice="yes">Accept</button></aside>
+<dialog id="viewer" aria-labelledby="viewer-title"></dialog>
+<script>const sources={"bed.webp":"assets/bed.webp","dusk.webp":"assets/dusk.webp","interior.webp":"assets/interior.webp","island.webp":"assets/island.webp","lamp.webp":"assets/lamp.webp","logo.png":"assets/logo.png","mark-bed.png":"assets/mark-bed.png","mark-island.png":"assets/mark-island.png","mark-lamp.png":"assets/mark-lamp.png","mark-panel.png":"assets/mark-panel.png","mark-pergola.png":"assets/mark-pergola.png","mark-shelf.png":"assets/mark-shelf.png","mark-vanity.png":"assets/mark-vanity.png","panel.webp":"assets/panel.webp","pergola.webp":"assets/pergola.webp","plants.webp":"assets/plants.webp","power.webp":"assets/power.webp","shelf.webp":"assets/shelf.webp","site-bed.webp":"assets/site-bed.webp","site-fire.webp":"assets/site-fire.webp","site-island.webp":"assets/site-island.webp","site-lamp.webp":"assets/site-lamp.webp","site-panel.webp":"assets/site-panel.webp","site-pergola.webp":"assets/site-pergola.webp","site-shelf.webp":"assets/site-shelf.webp","site-vanity.webp":"assets/site-vanity.webp","symbol.png":"assets/symbol.png","vanity.webp":"assets/vanity.webp","wall.webp":"assets/wall.webp","architecture.webp":"assets/architecture.webp","dispatch.webp":"assets/dispatch.webp","model.webp":"assets/model.webp"};
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)]
+const v=+document.body.dataset.variant,main=$('main'),modal=$('#viewer'),header=$('header'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+const A='assets/', pic=(k,alt='',cls='',eager=false)=>`<img class="${cls}" src="${sources[k+'.webp']}" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
+const groups=['Garden and outdoor','Living and lighting','Kitchen, bathroom and bedroom','Storage and walls']
+const records=[
+['dusk',0,'Gazebos 4U','Pop-up, hardtop, wooden and metal gazebos','gazebos4u','#5bcb92'],
+['pergola',0,'Pergolas Direct 2U','Freestanding, lean-to and wall-mounted pergolas','pergolasdirect2u','#be795d'],
+['power',0,'Generators UK','Generators for home, work and outdoors','generatorsuk','#ff9a32'],
+['interior',1,'Electric Fireplaces 4U','Electric stoves, suites and media wall fires','electricfireplaces4u','#ff7330'],
+['lamp',1,'Floor Lamps UK','Arc, tripod and standard floor lamps','floorlampsuk','#ffcc14'],
+['plants',1,'Artificial Plants 4U','Artificial trees, plants and flowers','artificialplants4u','#87bd85'],
+['island',2,'Kitchen Islands UK','Kitchen islands with seating and storage','kitchenislandsuk','#d9b567'],
+['vanity',2,'Bathroom Vanity Units 4U','Wall-hung, floor-standing and cloakroom units','bathroomvanityunits4u','#72c5ef'],
+['bed',2,'Ottoman Beds 4U','End-lift, side-lift and TV ottoman beds','ottomanbeds4u','#ff6158'],
+['shelf',3,'Shelving Units UK','Shelving for garages, offices and homes','shelvingunitsuk','#68afee'],
+['panel',3,'Acoustic Panels 2U','Acoustic panels for walls and ceilings','acousticpanels2u','#5be0c9']]
+const stores=records.map(([key,g,name,copy,site,colour],i)=>({key,g,name,copy,site:'https://'+site+'.co.uk/',colour,i,layout:[0,2,5].includes(i)?null:i===3?'fire':key,live:true})).filter(s=>s.live)
+const soon=12,years=15
+const logo=`<a class="brand" href="#home" aria-label="Ecomcetera home"><img src="${sources['logo.png']}" alt="Ecomcetera"><img src="${sources['logo.png']}" alt="" aria-hidden="true"></a>`
+const pages={home:['Home','One group. A growing family of specialist online stores.'],stores:['Our Stores','Find a specialist store by category, from garden and outdoor to storage and walls.'],supply:['Supply Us','Apply to supply the Ecomcetera family of specialist stores with one trade account.'],about:['About','Meet the group behind our specialist stores and learn about our three standards.'],contact:['Contact','Contact Ecomcetera about supplying products, partnerships or press enquiries.'],privacy:['Privacy Policy','Privacy information for visitors and prospective suppliers.'],cookies:['Cookie Policy','Manage optional analytics cookies for Ecomcetera.'],terms:['Terms of Use','Terms for visitors to the Ecomcetera group website.']}
+const btn=(url,title,css='')=>`<a class="btn ${css}" href="#${url}">${title}</a>`
+const link=(id,txt=pages[id][0])=>`<a href="#${id}">${txt}</a>`
+const ext=(s,inner,c='')=>`<a class="${c}" href="${s.site}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${s.name} (opens in a new tab)" style="--tone:${s.colour}">${inner}</a>`
+const mark=s=>s.layout&&s.i!==3?`<img class="mark" loading="lazy" src="${sources['mark-'+s.key+'.png']}" alt="${s.name}">`:`<span class="type t${s.i}">${s.name.replace(/ (4U|UK)$/,' <b>$1</b>')}</span>`
+const orderLink=`<p class="order">Question about an order? ${link('stores','Please contact the store you bought from.')}</p>`
+const navigation=()=>`${logo}<nav id="nav" aria-label="Main">${link('stores')}${link('about')}${link('contact')}${btn('supply','Supply Us')}</nav><button class="hamb" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><i></i><i></i></button>`
+header.innerHTML=navigation()
+$('footer').innerHTML=`<div class="wrap"><div class="foot"><div>${logo}<p>One group. A growing family<br>of specialist stores.</p></div><div>${['home','stores','supply','about','contact'].map(k=>link(k)).join('')}</div><div>${['privacy','cookies','terms'].map(k=>link(k)).join('')}<button data-prefs>Cookie settings</button></div><div><strong>Ecomcetera</strong><small>Registered name, address and contact email pending confirmation.</small></div></div><div class="base"><a href="index.html">Compare designs</a><button data-top>Back to top</button></div></div>`
+const features=[['Focused ranges','Each store covers one type of product in depth.','shelf'],['Clear advice','Buying guides and details that help people choose well.','vanity'],['One group behind every store','Shared standards, systems and support.','pergola']]
+const standards=[['Quality','We choose products we are happy to stand behind.','panel'],['Honesty','Clear prices, clear details and clear delivery information.','island'],['Service','Real help before and after every order.','lamp']]
+function points(about=false){
+let items=about?standards:features
+return `<section class="points space"><div class="wrap"><h2>${about?'Our three standards':'Specialists, <em>not generalists</em>'}</h2><div class="principles">${items.map(([a,b,k],i)=>`<article>${pic(k,'')}<div><h3>${a}.</h3><p>${b}</p></div></article>`).join('')}</div></div></section>`
+}
+const copy={0:'From pop-up shelters to permanent garden structures, compare gazebo materials, sizes and roof styles.',2:'Compare generators for home, work and outdoor use by power output, size and portability.',5:'Find artificial trees, plants and flowers to suit your space, from compact arrangements to full-height greenery.',1:'From a freestanding frame in the garden to a lean-to over the patio, compare the structures that fit your space.',3:'Compare electric stoves, fireplace suites and media wall fires. Start with the space you have and the look you want.',4:'An arc lamp can reach over a sofa. A tripod needs space around it. Our lighting store helps you choose a shape that suits the room.',6:'Compare worktops, storage and seating in one place. Find an island that leaves enough room to move.',7:'Compare wall-hung, floor-standing and cloakroom units, with the dimensions that matter in a small bathroom.',8:'End-lift or side-lift? The space beside your bed can make all the difference. Compare storage beds by the way they open.',9:'From a narrow alcove to a full garage wall, compare shelving by size and where you plan to use it.',10:'Explore slatted wood, textured felt and other finishes for walls and ceilings. Compare the look of each panel in a finished room.'}
+const house=v===1
+const media=k=>sources[k+'.webp']
+const numbersText=['specialist stores live','more on the way','years of ecommerce experience']
+const numberSection=()=>`<div class="facts">${[stores.length,soon,years].map((n,i)=>`<div><strong>${n}</strong><p>${numbersText[i]}</p></div>`).join('')}</div>`
+const leadText='One group. A growing family of specialist stores.'
+const familyLine='Every store does one thing and does it properly. Choose a specialist.'
+const ico=`<img class="symbol" alt="" src="${sources['symbol.png']}">`
+const im=(k,eager=false,alt='')=>pic(k==='boxes'||k==='aisle'?'dispatch':k,alt,k,eager)
+const photo=(k,alt='')=>`<div class="photo">${im(k,false,alt)}</div>`
+const tag=t=>`<div class="tag">${t}</div>`
+const heading=(t,h,p='')=>`<div class="heading">${tag(t)}<h2>${h}</h2>${p?'<p>'+p+'</p>':''}</div>`
+const visit=(i,c='btn ghost')=>ext(stores[i],'Visit store',c)
+const wordmark=s=>s.layout&&s.i!==3?mark(s):`<span class="wordmark mark${s.i}">${s.name}</span>`
+const padnum=n=>String(n).padStart(2,'0')
+const items=list=>`<div class="rows">${list.map(([title,body],i)=>`<article><small aria-hidden="true">${padnum(i+1)}</small><div><h4>${title}</h4><p>${body}</p></div></article>`).join('')}</div>`
+const storyBlock=()=>`<div>${tag('About Ecomcetera')}<h2>Built by <em>specialists.</em></h2><p>We believe people buy better from specialists. So instead of one giant store that sells everything, we build focused stores that each do one thing well.</p><p>Behind them is one group, led by a founder with 15 years of ecommerce experience, with shared standards, systems and support.</p><a href="#about" class="link">About us</a></div>`
+const pitch=()=>`<section class="pitch">${photo(house?'boxes':'aisle')}<div>${tag('For suppliers')}<h2>One trade account.<br><em>Many specialist stores.</em></h2><p>Make, supply or sell great products? Let’s talk.</p>${btn('supply','Apply to supply us')}</div></section>`
+const missionText='Our mission is simple&#58; high&#8209;quality products, honest advice and excellent service, <em>in every store we run.</em>'
+const qas=[
+['Who can supply Ecomcetera?','We work with manufacturers, wholesalers and retailers who care about quality. Tell us what you sell and we’ll match it to the right stores.'],
+['Do I need an account for each store?','One trade account covers our family of stores. You work with one team, even when your range fits more than one store.'],
+['Can I include a product catalogue?','Yes. You can add a PDF, Excel or CSV file of up to 20 MB in the second step of the <a href="#supply/apply">supplier application</a>.'],
+['What happens after I apply?','We review product quality, delivery and how your range fits our stores. If it’s a match, we discuss trade prices, delivery and returns before listing your products.'],
+['Who can help with an existing order?','Please contact the store you bought from. You can find its website in <a href="#stores">Our Stores</a>.']]
+const questions=()=>`<section class="faq pad"><div>${tag('Get in touch')}<h2>Common<br><em>questions.</em></h2><a class="link" href="#contact">Contact us</a></div><div>${qas.map(([q,answer],i)=>`<details name="questions" ${i?'':'open'}><summary>${q}</summary><p>${answer}</p></details>`).join('')}</div></section>`
+const hotspot=(x,y,i)=>`<button data-view="${i}" class="pin${i===3?' featured':''}" style="left:${x}%;top:${y}%" aria-label="Explore ${stores[i].name}"><span aria-hidden="true">+</span><b>${stores[i].name}</b></button>`
+function opening(){
+const words=['Gazebos.','Beds.','Fireplaces.','Lighting.','Et cetera.'].map((w,i)=>`<span style="--n:${i}">${w}</span>`)
+let h=`<h1>${words[0]} ${words[1]}<br>${words[2]}${house?'<br>':' '}${words[3]}<br><em>${words[4]}</em></h1>`
+let cta=`<p>${leadText}</p><div class="actions">${btn('stores','Explore our stores')}${btn('supply','Supply us','ghost')}</div>`
+return house?`<section class="house opening"><div>${h}${cta}</div><div class="modelBox">${im('model',true,'Cutaway of a home and garden with five specialist stores to explore')}${hotspot(48,40,8)}${hotspot(82,35,7)}${hotspot(18,69,1)}${hotspot(48,67,3)}${hotspot(79,73,6)}</div></section>`:`<section class="orbit opening">${im('glass',true)}${h}<div class="bar">${cta}</div></section>`
+}
+const getGroup=g=>stores.filter(s=>s.g===g)
+function groupPanels(){
+return `<div class="groups">${groups.map((title,g)=>{
+const list=getGroup(g)
+return `<a class="photo" href="#stores/group-${g}">${im(stores[(house?[1,3,6,10]:[0,4,7,9])[g]].key)}<div class="cap"><small>${list.length} specialist stores</small><h3>${title}</h3><div>${list.map(s=>s.name).join(' &nbsp; / &nbsp; ')}</div></div></a>`
+}).join('')}</div>`
+}
+function familyBlock(){
+return `<section class="pad shopRooms">${heading('Our stores','Meet the <em>family.</em>',familyLine)}<div class="tabs" role="group" aria-label="Browse store groups">${['All stores',...groups].map((t,i)=>`<button data-room="${i-1}" aria-pressed="${i===0}">${t}</button>`).join('')}</div><div class="galleryResult" aria-live="polite">${groupPanels()}</div></section><section class="logos pad"><div class="bar"><h3>All our stores</h3><a href="#stores" class="link">Explore all ${stores.length} stores</a></div><div class="logoGrid">${stores.map(s=>ext(s,wordmark(s),'storeMark')).join('')}<div>More stores coming soon</div></div></section>`
+}
+function network(){
+return `<section class="network pad">${heading('Our stores','Meet the <em>family.</em>',familyLine)}<div class="constellation"><div class="orbits"></div>${ico}${stores.map((s,i)=>{let a=-Math.PI/2+2*Math.PI*i/stores.length;return `<a class="sat storeMark" href="${s.site}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${s.name} in a new tab" style="left:${50+40*Math.cos(a)}%;top:${50+43*Math.sin(a)}%;--seq:${i}">${wordmark(s)}</a>`}).join('')}</div><div class="end"><p>More stores coming soon</p>${btn('stores','Explore our stores','ghost')}</div></section>`
+}
+const galleryOrder=house?[8,1,10,4,7,9,6,3,0,5,2]:[10,4,6,3,9,8,0,5,2,7,1]
+let current=0
+function frame(i,cl='',move=0){
+let s=stores[i],src=s.layout?'site-'+s.layout:s.key
+return `<button class="browser ${cl} ${s.layout?'hasSite':'hasPhoto'}" ${move?'data-move="'+move+'"':'data-view="'+i+'"'} aria-label="${move?'Show':'Enlarge'} ${s.name}"><span class="chrome" aria-hidden="true"><i></i><i></i><i></i><small>${s.site.slice(8,-1)}</small></span><span class="viewport">${pic(src,s.name+(s.layout?' website':' '))}</span></button>`
+}
+const controls=()=>`<div class="folio"><button data-move="-1" aria-label="Previous store">‹</button><b>${padnum(current+1)}</b><i style="--done:${(current+1)/galleryOrder.length*100}%"></i>${padnum(galleryOrder.length)}<button data-move="1" aria-label="Next store">›</button></div>`
+function slide(){
+const i=galleryOrder[current],s=stores[i],count=galleryOrder.length
+if(house)return `<div>${tag('Store spotlight')}<h2>${s.name}</h2><p>${copy[i]}</p>${visit(i)}${controls()}</div><div class="scenery">${im(s.layout?s.key:['architecture','aisle','shelfset'][[0,2,5].indexOf(i)])}${frame(i)}</div>`
+return `<div class="bar"><h2>Inside our stores</h2>${controls()}</div><div class="stage">${[-2,-1,0,1,2].map((n,j)=>frame(galleryOrder[(current+n+count)%count],'p'+j,n)).join('')}</div><div class="focusLine"><div><h3>${s.name}</h3><p>${s.copy}</p></div>${visit(i)}</div>`
+}
+const gallery=()=>`<section class="carousel ${house?'spot':'fan'} pad" role="region" aria-roledescription="carousel" aria-label="Featured stores" tabindex="0">${slide()}</section>`
+function home(){
+current=0
+return `<div class="face c${v}">${opening()}${house?`
+${numberSection()}${familyBlock()}${gallery()}
+<section class="pad pair why1">${photo('architecture')}<div>${heading('Our approach','Specialists,<br><em>not generalists</em>')}${items(features)}</div></section>
+<section class="manifest pad">${ico}<h2>${missionText}</h2></section>
+<section class="pad windows">${heading('Inside the stores','Explore the storefronts','Each store is a specialist. Together they make the Ecomcetera family.')}<div class="showcase">${[1,10,4].map(n=>`<article>${frame(n)}<h4>${stores[n].name}</h4><p>${stores[n].copy}</p>${visit(n,'link')}</article>`).join('')}</div></section>
+<section class="pad pair about1">${storyBlock()}${photo('wall','Ecomcetera')}</section>
+${pitch()}<section class="pad dual"><div><h3>Why work with us</h3>${items(benefits)}</div><div><h3>How it works</h3>${items(steps)}</div></section>`:`
+<section class="stats4 pad">${tag('Ecomcetera in numbers')}${numberSection()}</section>${network()}${gallery()}
+<section class="pad orbitDirectory"><h2>Explore by <em>category.</em></h2>${groupPanels()}</section>
+<section class="orbitWhy pad"><h2>Specialists,<br><em>not generalists</em></h2>${items(features)}${im('studio')}</section>
+<section class="orbitMission pad">${im('glass')}<div>${tag('What we stand for')}<h2>${missionText}</h2></div></section>
+<section class="orbitStory pad">${photo('wall','Ecomcetera')}${storyBlock()}</section>
+${pitch()}<section class="orbitSupply pad"><div>${heading('For suppliers','Why work with us')}${items(benefits)}</div><div>${photo('boxes')}<h3>How it works</h3>${items(steps)}${btn('supply/apply','Apply now')}</div></section>`}${questions()}</div>`
+}
+function title(h,p=''){return `<div class="pageTitle"><h1>${h}</h1>${p?'<p>'+p+'</p>':''}</div>`}
+function card(s){
+return `<article class="card" data-group="${s.g}" data-key="${s.key}" style="--tone:${s.colour}"><button class="screen" data-view="${s.i}" aria-label="Enlarge ${s.name} ${s.layout?'website preview':'photograph'}">${pic(s.key,'','cover')}${s.layout?pic('site-'+s.layout,'','long'):''}<span class="expand" aria-hidden="true"></span></button><div class="cardBase">${mark(s)}<p>${s.copy}</p>${ext(s,'Visit store','btn line')}</div></article>`
+}
+function directory(){
+return `<section class="wrap directory">${title('Our stores','Each store is a specialist. Together they make the Ecomcetera family.')}<div class="filters" role="group" aria-label="Filter by store group">${['All stores',...groups].map((t,i)=>`<button data-filter="${i-1}" aria-pressed="${!i}">${t}</button>`).join('')}</div><div class="guide"><span aria-live="polite" id="total">${stores.length} stores</span><span class="hint">Hover to scroll a website. Select an image to enlarge it.</span><span class="tap">Tap an image to explore.</span></div><div class="cards">${stores.map(card).join('')}</div><p class="more">More stores coming soon</p></section><div class="face c${v}">${pitch()}</div>`
+}
+function view(s){
+modal.innerHTML=`<div class="modalBar"><strong id="viewer-title">${s.name}</strong>${ext(s,'Visit store','btn')}<button data-close aria-label="Close preview">×</button></div><div tabindex="0" class="modalScroll">${pic(s.layout?'site-'+s.layout:s.key,s.name+(s.layout?' website layout':''),'',true)}</div>`
+modal.showModal();document.body.classList.add('locked');$('[data-close]').focus()
+}
+function about(){return `<section class="wrap intro">${title('Built by <em>specialists</em>')}<div class="split">${pic('wall','Ecomcetera wall sign','',true)}<div><p class="lead">Ecomcetera is a growing family of specialist online stores. Our name says it all&#58; ecommerce, et cetera.</p><p>We believe people buy better from specialists. So instead of one giant store that sells everything, we build focused stores that each do one thing well.</p><p>Behind them is one group, led by a founder with 15 years of ecommerce experience, with shared standards, systems and support.</p>${btn('stores','Explore our stores','line')}</div></div></section>${points(true)}<div class="face c${v}">${pitch()}</div>`}
+const reasons=['Supplying products','Partnerships','Press','Something else']
+const benefits=[['Reach the right buyers','Your products sit in a store built for that product type.'],['One relationship','One team to deal with across every store.'],['Well presented','Clear photos, full details and helpful guides.'],['Room to grow','More specialist stores are on the way.']]
+const steps=[['Apply','Tell us about your business and products.'],['We review','We check quality, delivery and fit.'],['We agree terms','Trade prices, delivery and returns.'],['Your products go live','In the stores that suit them.']]
+const opts=['Yes','No','Not sure']
+function field(label,type='text',req=true,auto=''){
+let attrs=(req?' required':'')+(auto?' autocomplete="'+auto+'"':'')
+let input=Array.isArray(type)?`<select${attrs}><option value="">Select</option>${type.map(t=>'<option>'+t+'</option>').join('')}</select>`:type==='area'?`<textarea rows="4"${attrs}></textarea>`:`<input type="${type}"${attrs}${type==='file'?' accept=".pdf,.xls,.xlsx,.csv"':type==='tel'?' pattern="[+0-9() .&#45;]{6,25}" title="Enter a phone number including the area code"':''}>`
+return `<label class="${type==='area'||type==='file'||label.length>35?'wide':''}"><span>${label}${req?'':' <small>(optional)</small>'}</span>${input}</label>`
+}
+function countries(){
+let names=new Intl.DisplayNames(['en-GB'],{type:'region'})
+return ['United Kingdom',...'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ').map(k=>names.of(k)).sort()]}
+const note='<small class="note">Preview only. Your details and files stay on this device.</small>'
+function form(supply){
+let sections=supply?[
+['Your business',field('Company name','text',true,'organization')+field('Your name and job title')+field('Email','email',true,'email')+field('Phone','tel',true,'tel')+field('Website','url',false,'url')+field('Country',countries(),true,'country-name')+field('Type of business',['Manufacturer','Wholesaler or distributor','Retailer','Brand owner','Other'])],
+['Your products',field('What do you sell?','area')+`<fieldset class="wide checks"><legend>Which store groups fit your products?</legend>${groups.map(g=>`<label><input type="checkbox">${g}</label>`).join('')}</fieldset>`+field('How many products do you have?',['Under 50','50 to 500','Over 500'])+field('Upload a catalogue or price list','file',false)+'<small class="wide">PDF, Excel or CSV, up to 20 MB</small>'],
+['Working together',field('Can you deliver directly to our customers in the UK?',opts)+field('How quickly do you send orders?',['1 to 2 days','3 to 5 days','Over 5 days'])+field('Can you send live stock updates?',opts)+field('Can you make products under our own brand names?',opts,false)+field('Anything else we should know?','area',false)+'<label class="wide agree"><input type="checkbox" required><span>I agree to the <button class="inline" type="button" data-policy>Privacy Policy</button></span></label>']]:[['Send a message',field('Name','text',true,'name')+field('Email','email',true,'email')+field('Reason for contact',reasons)+field('Message','area')]]
+return `<form id="application" novalidate>${note}${sections.map(([t,html],i)=>`<section class="step" ${i?'hidden':''}>${supply?`<div class="progress">Step ${i+1} of 3<div style="--p:${(i+1)*100/3}%"></div></div>`:''}<h3 tabindex="-1">${t}</h3><div class="fields">${html}</div><div class="actions">${i?'<button type="button" data-back class="btn line">Back</button>':''}<button class="btn" type="submit">${!supply?'Send message':i===2?'Submit application':'Continue'}</button></div></section>`).join('')}<section class="done" hidden role="status"><h3 tabindex="-1">${supply?'Thank you. We have your application and will be in touch soon.':'Thank you for getting in touch.'}</h3><p>This is a preview of the confirmation. Nothing was sent.</p><button type="button" data-new class="btn line">Start again</button></section></form>`
+}
+function supply(){
+return `<div class="wrap"><section class="trade">${pic('dispatch','','supplierArt',true)}<div>${title('One trade account.<br><em>Many specialist stores.</em>','We work with manufacturers, wholesalers and retailers who care about quality. Tell us what you sell, and we’ll match it to the right stores in our family.')}<button data-apply class="btn">Apply now</button></div></section><section class="benefits space"><h2>Why work with us</h2><div>${benefits.map(([t,p])=>`<div><h3>${t}.</h3><p>${p}</p></div>`).join('')}</div></section><section class="application space"><div><h2>How it works</h2><ol>${steps.map(([t,p])=>`<li><strong>${t}.</strong> ${p}</li>`).join('')}</ol></div>${form(true)}</section></div>`
+}
+function contact(){return `<section class="wrap contact space"><div>${title('Contact')}<h3>Email</h3><p>Contact email pending confirmation.</p><h3>Registered address</h3><p>Company details pending confirmation.</p>${orderLink}${btn('supply','Apply to supply us','line')}</div>${form(false)}</section>`}
+const legal=k=>`<section class="legal wrap space">${title(pages[k][0])}<p>The approved ${pages[k][0]} text will be added before launch.</p>${k==='cookies'?'<p>This preview uses no analytics or tracking. Your cookie choice is stored in this browser.</p><button class="btn line" data-prefs>Cookie settings</button>':''}${btn('home','Home')}</section>`
+function showStep(n){
+let all=$$('.step,.done')
+all.forEach((el,i)=>el.hidden=n!==i)
+let h=$('h3',all[n]);h.focus({preventScroll:true});$('#application').scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'})
+}
+document.addEventListener('submit',e=>{
+e.preventDefault()
+let section=$('.step:not([hidden])'),all=$$('.step'),n=all.indexOf(section)
+let checks=$$('.checks input',section),file=$('[type=file]',section)?.files[0]
+if(checks.length)checks[0].setCustomValidity(checks.some(c=>c.checked)?'':'Select at least one group.')
+if($('[type=file]',section))$('[type=file]',section).setCustomValidity(file&&(file.size>20*1024*1024||!/[.](pdf|xlsx?|csv)$/i.test(file.name))?'Choose a PDF, Excel or CSV file up to 20 MB.':'')
+for(let input of $$('input,select,textarea',section)){if(input.type==='text'||input.tagName==='TEXTAREA')input.value=input.value.trim();if(!input.reportValidity())return}
+showStep(n+1)
+})
+function closeMenu(){
+header.classList.remove('open');$('.hamb').setAttribute('aria-expanded','false')
+document.body.classList.remove('menuOpen')
+}
+function stepGallery(delta,trigger){
+const root=$('.carousel')
+if(!root)return
+current=(current+delta+galleryOrder.length)%galleryOrder.length
+if(house||motion.matches){
+  root.innerHTML=slide()
+}else{
+  const temp=document.createElement('div')
+  temp.innerHTML=slide()
+  const stage=$('.stage',root),old=[...stage.children]
+  const fresh=[...$('.stage',temp).children]
+  const keep=new Set()
+  for(let n=0;n<fresh.length;n++){
+    const wanted=fresh[n],existing=old[n+delta]
+    if(!existing){stage.append(wanted);continue}
+    keep.add(existing)
+    existing.className=wanted.className
+    existing.setAttribute('aria-label',wanted.getAttribute('aria-label'))
+    for(let attr of ['data-view','data-move']){
+      if(wanted.hasAttribute(attr))existing.setAttribute(attr,wanted.getAttribute(attr))
+      else existing.removeAttribute(attr)
+    }
+  }
+  old.forEach(el=>{if(!keep.has(el))el.remove()})
+  $('.folio b',root).textContent=padnum(current+1)
+  $('.folio i',root).style.setProperty('--done',((current+1)/galleryOrder.length*100)+'%')
+  $('.focusLine',root).replaceWith($('.focusLine',temp))
+  for(let n=0;n<fresh.length;n++){
+    const card=stage.querySelector('.p'+n)
+    card.style.order=n
+    if(stage.children[n]!==card)stage.insertBefore(card,stage.children[n])
+  }
+}
+if(trigger) (trigger.closest('.folio')?root.querySelector('.folio [data-move="'+delta+'"]'):root).focus({preventScroll:true})
+$('#speak').textContent=stores[galleryOrder[current]].name
+}
+function watchGallery(){
+const root=$('.carousel');if(!root)return
+let down
+root.addEventListener('touchstart',e=>{down=e.touches[0]},{passive:true})
+root.addEventListener('touchend',e=>{
+if(!down)return
+let dx=e.changedTouches[0].pageX-down.pageX,dy=e.changedTouches[0].pageY-down.pageY
+if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.35){if(e.cancelable)e.preventDefault();stepGallery(dx<0?1:-1)}
+down=null
+},{passive:false})
+root.addEventListener('keydown',e=>{
+if(['ArrowLeft','ArrowRight'].includes(e.key)){
+e.preventDefault();stepGallery(e.key==='ArrowLeft'?-1:1);root.focus({preventScroll:true})
+}})
+}
+function filterRooms(g){
+$$('[data-room]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.room===g))
+$('.galleryResult').innerHTML=g<0?groupPanels():`<div class="roomCards">${getGroup(g).map(s=>`<article><button data-view="${s.i}" aria-label="Explore ${s.name}">${photo(s.key)}<span class="expand"></span></button><h4>${s.name}</h4><p>${s.copy}</p>${visit(s.i,'link')}</article>`).join('')}</div>`
+}
+function enhancements(k,detail,anim){
+if(k==='stores'&&/^group-[0-3]$/.test(detail))$('[data-filter="'+detail.slice(-1)+'"]').click()
+if(k==='supply'&&detail==='apply')requestAnimationFrame(()=>$('#application')?.scrollIntoView({block:'start'}))
+if(k!=='home')return
+watchGallery()
+let model=$('.modelBox')
+if(model){
+let active=i=>$$('.pin',model).forEach(b=>b.classList.toggle('featured',b===i))
+$$('.pin').forEach(p=>{p.onpointerenter=()=>active(p);p.onfocus=()=>active(p)})
+model.onpointerleave=()=>active($('.pin[data-view="3"]',model))
+}
+let art=$('.orbit .glass')
+if(art) {
+let parent=art.parentElement
+parent.onpointermove=e=>{
+if(motion.matches||e.pointerType!=='mouse')return
+const rect=parent.getBoundingClientRect()
+art.style.setProperty('--dx',((e.clientX-rect.left)/rect.width-.5)*34+'px')
+art.style.setProperty('--dy',((e.clientY-rect.top)/rect.height-.5)*30+'px')
+}
+parent.onpointerleave=()=>{art.style.removeProperty('--dx');art.style.removeProperty('--dy')}
+}
+if(!motion.matches)$$('.face .heading,.face .rows article,.face .showcase article,.face .facts,.face .groups a,.face .manifest h2,.face .orbitMission h2,.face .constellation,.face .scenery,.face .pitch>div:last-child,.face .about1>div,.face .orbitStory>div,.face .stage').forEach(el=>{el.classList.add('reveal');anim.observe(el)})
+}
+document.addEventListener('click',e=>{
+let button=e.target.closest('button')
+if(!button)return
+if('room' in button.dataset)filterRooms(+button.dataset.room)
+if('move' in button.dataset){
+  e.stopImmediatePropagation()
+  stepGallery(+button.dataset.move,button)
+}
+})
+document.addEventListener('click',e=>{
+let a=e.target.closest('a'),b=e.target.closest('button')
+if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+if(a&&a.hash&&a.getAttribute('href').startsWith('#')){
+if(a.classList.contains('skip')){e.preventDefault();main.focus();return}
+closeMenu()
+if(a.hash===location.hash){e.preventDefault();scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})}
+}
+if(!b)return
+let d=b.dataset
+if(b.classList.contains('hamb')){
+if(header.classList.contains('open'))return closeMenu()
+header.classList.add('open');document.body.classList.add('menuOpen');b.setAttribute('aria-expanded','true')
+}
+
+if('top' in d)scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})
+if('view' in d)view(stores[+d.view])
+if('close' in d)modal.close()
+if('filter' in d){
+if(location.hash.startsWith('#stores') && b.matches(':focus'))history.replaceState(null,'',+d.filter<0?'#stores':'#stores/group-'+d.filter)
+$$('[data-filter]').forEach(o=>o.setAttribute('aria-pressed',o===b))
+$$('.card').forEach(el=>el.hidden=+d.filter!==-1&&el.dataset.group!==d.filter)
+let num=$$('.card:not([hidden])').length;$('#total').textContent=num+' '+(num===1?'store':'stores')
+}
+if('choice' in d){try{localStorage.setItem('ecom-preview-consent-'+v,d.choice)}catch{}decided=true;$('#consent').hidden=true}
+if('prefs' in d)$('#consent').hidden=false
+if('back' in d)showStep($$('.step').indexOf(b.closest('.step'))-1)
+if('new' in d){b.closest('form').reset();showStep(0)}
+if('apply' in d)$('#application').scrollIntoView({behavior:motion.matches?'instant':'smooth'})
+if('policy' in d){modal.innerHTML='<div class="modalBar"><strong id="viewer-title">Privacy Policy</strong><button data-close aria-label="Close">×</button></div><p style="padding:32px">The approved Privacy Policy text will be added before launch. This preview does not submit or store your application.</p>';modal.showModal();document.body.classList.add('locked')}
+if(b.classList.contains('switch')){let on=!$('.hero').classList.toggle('dim');b.setAttribute('aria-pressed',on);$('span',b).textContent=on?'Light on':'Light off'}
+})
+modal.onclose=()=>{document.body.classList.remove('locked');modal.innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})
+let decided=false
+try{decided=!!localStorage.getItem('ecom-preview-consent-'+v)}catch{}
+function scrollUI(){
+header.classList.toggle('scrolled',scrollY>30)
+if(!decided&&scrollY>Math.min(innerHeight*.45,380))$('#consent').hidden=false
+}
+window.addEventListener('scroll',scrollUI,{passive:true})
+let pendingReveal
+function render(){
+pendingReveal?.disconnect()
+let [k,detail]=location.hash.slice(1).split('/')
+if(!Object.hasOwn(pages,k))k='home'
+if(modal.open)modal.close()
+closeMenu()
+document.body.dataset.page=k
+document.title=(k==='home'?'Specialist online stores':pages[k][0])+' | Ecomcetera'
+$('meta[name=description]').content=pages[k][1]
+$$('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+main.innerHTML=({home,stores:directory,supply,about,contact}[k]||(()=>legal(k)))()
+scrollTo(0,0);scrollUI();main.focus({preventScroll:true})
+let anim=pendingReveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrived');anim.unobserve(e.target)}}),{rootMargin:'0px 0px 30px'})
+if(!motion.matches)$$('.sectionHead,.stats,.points h2,.principles article,.mission h2,.invite .wrap,.benefits h2').forEach(el=>{el.classList.add('reveal');anim.observe(el)})
+enhancements(k,detail,anim)
+if(k==='stores'&&detail){let s=stores.find(o=>o.key===detail);if(s){$('.card[data-key="'+s.key+'"]').scrollIntoView({block:'center'});view(s)}}
+}
+history.scrollRestoration='manual'
+window.addEventListener('hashchange',render);render()
+
+</script>
+</body></html>
